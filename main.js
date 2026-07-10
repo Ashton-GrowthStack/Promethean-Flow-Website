@@ -3,6 +3,83 @@
 (function () {
   'use strict';
 
+  /* ---------- Tab Switching ---------- */
+  function initTabs() {
+    var tabLinks = document.querySelectorAll('[data-tab]');
+    var tabPanes = document.querySelectorAll('.tab-pane');
+
+    function showTab(tabName) {
+      tabPanes.forEach(function(pane) { pane.classList.remove('active'); });
+      var selectedTab = document.getElementById('tab-' + tabName);
+      if (selectedTab) {
+        selectedTab.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    tabLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var tabName = this.getAttribute('data-tab');
+        if (tabName) {
+          e.preventDefault();
+          showTab(tabName);
+          var navMobile = document.getElementById('navMobile');
+          if (navMobile) navMobile.classList.remove('open');
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', function() {
+      var hash = window.location.hash.replace('#tab-', '');
+      if (hash) showTab(hash);
+    });
+
+    if (window.location.hash && window.location.hash.startsWith('#tab-')) {
+      showTab(window.location.hash.replace('#tab-', ''));
+    } else {
+      showTab('home');
+    }
+  }
+
+  /* ---------- Subtab Switching ---------- */
+  function initSubtabs() {
+    var subtabBtns = document.querySelectorAll('.subtab-btn');
+    subtabBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var subtabName = this.getAttribute('data-subtab');
+        if (!subtabName) return;
+        var parentNav = this.closest('.subtabs-nav');
+        if (!parentNav) return;
+        var subtabPanes = null;
+        var current = parentNav.nextElementSibling;
+        while (current) {
+          if (current.classList.contains('subtab-panes')) {
+            subtabPanes = current;
+            break;
+          }
+          current = current.nextElementSibling;
+        }
+        if (!subtabPanes) return;
+        parentNav.querySelectorAll('.subtab-btn').forEach(function(b) { b.classList.remove('active'); });
+        subtabPanes.querySelectorAll('.subtab-pane').forEach(function(p) { p.classList.remove('active'); });
+        this.classList.add('active');
+        var selectedPane = subtabPanes.querySelector('#subtab-' + subtabName);
+        if (selectedPane) selectedPane.classList.add('active');
+      });
+    });
+  }
+
+  // Initialize tabs when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      initTabs();
+      initSubtabs();
+    });
+  } else {
+    initTabs();
+    initSubtabs();
+  }
+
   // Nav scroll state
   const nav = document.getElementById('nav');
   function handleNavScroll() {
@@ -185,6 +262,8 @@
   /* ---------- Gallery ---------- */
   var grid = $('#gamesGrid');
   var stateEl = $('#gamesState');
+  var grid2 = $('#gamesGrid2');
+  var stateEl2 = $('#gamesState2');
 
   function typeLabel(type) {
     if (type === 'github') return 'GitHub';
@@ -270,12 +349,21 @@
   }
 
   function loadGames() {
-    if (!grid) return;
+    // Load for both game grids (workshops and gallery)
+    var grids = [];
+    if (grid) grids.push({ grid: grid, stateEl: stateEl });
+    if (grid2) grids.push({ grid: grid2, stateEl: stateEl2 });
+
+    if (grids.length === 0) return;
+
     if (!SB_READY) {
-      stateEl.textContent = 'Gallery is being set up — check back soon.';
-      stateEl.hidden = false;
+      grids.forEach(function(g) {
+        g.stateEl.textContent = 'Gallery is being set up — check back soon.';
+        g.stateEl.hidden = false;
+      });
       return;
     }
+
     var url = SB_URL + '/rest/v1/submissions'
       + '?status=eq.approved'
       + '&select=id,title,author_name,share_type,link,thumbnail_url,description,created_at'
@@ -284,18 +372,22 @@
     fetch(url, { headers: sbHeaders() })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (rows) {
-        grid.innerHTML = '';
-        if (!rows.length) {
-          stateEl.textContent = 'No games yet — be the first to submit one.';
-          stateEl.hidden = false;
-          return;
-        }
-        stateEl.hidden = true;
-        rows.forEach(function (row) { grid.appendChild(buildCard(mapRow(row))); });
+        grids.forEach(function(g) {
+          g.grid.innerHTML = '';
+          if (!rows.length) {
+            g.stateEl.textContent = 'No games yet — be the first to submit one.';
+            g.stateEl.hidden = false;
+            return;
+          }
+          g.stateEl.hidden = true;
+          rows.forEach(function (row) { g.grid.appendChild(buildCard(mapRow(row))); });
+        });
       })
       .catch(function () {
-        stateEl.textContent = 'Could not load games right now. Please try again later.';
-        stateEl.hidden = false;
+        grids.forEach(function(g) {
+          g.stateEl.textContent = 'Could not load games right now. Please try again later.';
+          g.stateEl.hidden = false;
+        });
       });
   }
 
@@ -338,53 +430,54 @@
       .catch(function () { /* keep hidden on error */ });
   }
 
-  /* ---------- Submit modal ---------- */
-  var submitModal = $('#submitModal');
-  var submitForm = $('#submitForm');
-  var typeSelect = $('#g-type');
-  var linkGroup = $('#linkGroup');
-  var linkInput = $('#g-link');
+  /* ---------- Submit modal(s) ---------- */
+  function setupSubmitModal(modalId, formId, openBtnId, closeDataAttr) {
+    var submitModal = $('#' + modalId);
+    var submitForm = $('#' + formId);
+    var typeSelect = $('#' + formId.replace('Form', '') + '-type', submitForm);
+    var linkGroup = $('#' + formId.replace('Form', '') + 'Group', submitForm);
+    var linkInput = $('#' + formId.replace('Form', '') + '-link', submitForm);
 
-  function openSubmit() {
-    if (!submitModal) return;
-    submitModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSubmit() {
-    submitModal.hidden = true;
-    document.body.style.overflow = '';
-  }
-  var openBtn = $('#openSubmit');
-  if (openBtn) openBtn.addEventListener('click', openSubmit);
-  var footerSubmit = $('#footerSubmit');
-  if (footerSubmit) footerSubmit.addEventListener('click', function () { setTimeout(openSubmit, 50); });
-  if (submitModal) {
-    submitModal.querySelectorAll('[data-close-submit]').forEach(function (el) {
-      el.addEventListener('click', closeSubmit);
+    if (!submitForm) return;
+
+    function openSubmit() {
+      if (!submitModal) return;
+      submitModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSubmit() {
+      submitModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+    var openBtn = $('#' + openBtnId);
+    if (openBtn) openBtn.addEventListener('click', openSubmit);
+    if (submitModal) {
+      submitModal.querySelectorAll('[data-close-' + closeDataAttr + ']').forEach(function (el) {
+        el.addEventListener('click', closeSubmit);
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (submitModal && !submitModal.hidden) closeSubmit();
     });
-  }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (submitModal && !submitModal.hidden) closeSubmit();
-  });
+    function syncTypeFields() {
+      if (!typeSelect) return;
+      var t = typeSelect.value;
+      var isLink = t === 'github' || t === 'url';
+      if (linkGroup) linkGroup.hidden = !isLink;
+      if (linkInput) linkInput.required = isLink;
+    }
+    if (typeSelect) typeSelect.addEventListener('change', syncTypeFields);
 
-  function syncTypeFields() {
-    var t = typeSelect.value;
-    var isLink = t === 'github' || t === 'url';
-    if (linkGroup) linkGroup.hidden = !isLink;
-    if (linkInput) linkInput.required = isLink;
-  }
-  if (typeSelect) typeSelect.addEventListener('change', syncTypeFields);
+    function setError(id, msg) {
+      var el = $('#' + id + '-error');
+      var input = $('#' + id);
+      if (el) el.textContent = msg || '';
+      if (input) { if (msg) input.classList.add('error'); else input.classList.remove('error'); }
+    }
 
-  function setError(id, msg) {
-    var el = $('#' + id + '-error');
-    var input = $('#' + id);
-    if (el) el.textContent = msg || '';
-    if (input) { if (msg) input.classList.add('error'); else input.classList.remove('error'); }
-  }
-
-  if (submitForm) {
     submitForm.querySelectorAll('input, select, textarea').forEach(function (input) {
       input.addEventListener('input', function () {
         this.classList.remove('error');
@@ -398,24 +491,32 @@
       var ok = true;
       var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      var title = $('#g-title').value.trim();
-      var authorName = $('#g-author').value.trim();
-      var email = $('#g-email').value.trim();
-      var type = typeSelect.value;
-      var link = linkInput ? linkInput.value.trim() : '';
-      var thumb = $('#g-thumb').value.trim();
-      var desc = $('#g-desc').value.trim();
+      var titleId = formId.replace('Form', '') + '-title';
+      var authorId = formId.replace('Form', '') + '-author';
+      var emailId = formId.replace('Form', '') + '-email';
+      var typeId = formId.replace('Form', '') + '-type';
+      var linkId = formId.replace('Form', '') + '-link';
+      var thumbId = formId.replace('Form', '') + '-thumb';
+      var descId = formId.replace('Form', '') + '-desc';
 
-      if (!title) { setError('g-title', 'Required'); ok = false; }
-      if (!authorName) { setError('g-author', 'Required'); ok = false; }
-      if (!emailRe.test(email)) { setError('g-email', 'Valid email required'); ok = false; }
-      if (type !== 'github' && type !== 'url') { setError('g-type', 'Choose one'); ok = false; }
-      if (!link) { setError('g-link', 'A link is required'); ok = false; }
-      if (!desc) { setError('g-desc', 'Required'); ok = false; }
+      var title = $('#' + titleId).value.trim();
+      var authorName = $('#' + authorId).value.trim();
+      var email = $('#' + emailId).value.trim();
+      var type = $('#' + typeId).value;
+      var link = $('#' + linkId) ? $('#' + linkId).value.trim() : '';
+      var thumb = $('#' + thumbId).value.trim();
+      var desc = $('#' + descId).value.trim();
+
+      if (!title) { setError(titleId, 'Required'); ok = false; }
+      if (!authorName) { setError(authorId, 'Required'); ok = false; }
+      if (!emailRe.test(email)) { setError(emailId, 'Valid email required'); ok = false; }
+      if (type !== 'github' && type !== 'url') { setError(typeId, 'Choose one'); ok = false; }
+      if (!link) { setError(linkId, 'A link is required'); ok = false; }
+      if (!desc) { setError(descId, 'Required'); ok = false; }
 
       if (!ok) return;
 
-      if (!SB_READY) { setError('g-desc', 'Submissions are temporarily unavailable.'); return; }
+      if (!SB_READY) { setError(descId, 'Submissions are temporarily unavailable.'); return; }
 
       var btn = submitForm.querySelector('.btn-submit');
       var btnText = btn.querySelector('.btn-text');
@@ -442,22 +543,37 @@
           if (!r.ok) return r.text().then(function (t) { throw new Error(t || 'Submission failed'); });
         })
         .then(function () {
-          $('#submitSuccessText').textContent = 'Thanks! Your game is in the review queue.';
-          $('#submitSuccess').classList.add('visible');
+          var successId = formId.replace('Form', '') + '-Success';
+          var successTextId = formId.replace('Form', '') + '-SuccessText';
+          $('#' + successTextId).textContent = 'Thanks! Your game is in the review queue.';
+          $('#' + successId).classList.add('visible');
           submitForm.reset();
           syncTypeFields();
           setTimeout(function () {
-            $('#submitSuccess').classList.remove('visible');
+            $('#' + successId).classList.remove('visible');
             closeSubmit();
           }, 2600);
         })
         .catch(function () {
-          setError('g-desc', 'Something went wrong. Please try again.');
+          setError(descId, 'Something went wrong. Please try again.');
         })
         .finally(function () {
           btn.disabled = false;
           btnText.textContent = 'Submit for review';
         });
+    });
+  }
+
+  // Setup both submit modals
+  setupSubmitModal('submitModal', 'submitForm', 'openSubmit', 'submit');
+  setupSubmitModal('submitModal2', 'submitForm2', 'openSubmit2', 'submit2');
+
+  // Footer submit links
+  var footerSubmit2 = document.querySelector('.footerSubmit2');
+  if (footerSubmit2) {
+    footerSubmit2.addEventListener('click', function() {
+      var openBtn = $('#openSubmit2');
+      if (openBtn) setTimeout(function() { openBtn.click(); }, 50);
     });
   }
 

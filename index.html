@@ -54,624 +54,823 @@
   <!-- Navigation -->
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">
+      <a href="#tab-home" class="nav-logo" data-tab="home">
         <span class="logo-mark"></span>
         <span class="logo-text metal">Promethean Flow</span>
       </a>
       <div class="nav-links">
-        <a href="#story">Our Story</a>
-        <a href="#about">What is Vibe Coding</a>
-        <a href="#workshops">Workshops</a>
-        <a href="#games">Games</a>
-        <a href="#newsletter">Newsletter</a>
-        <a href="#voices">Voices</a>
-        <a href="#contact" class="nav-cta">Join a Workshop</a>
+        <a href="#tab-home" class="nav-link" data-tab="home">Home</a>
+        <a href="#tab-services" class="nav-link" data-tab="services">Services</a>
+        <a href="#tab-workshops" class="nav-link" data-tab="workshops">Workshops</a>
+        <a href="#tab-gallery" class="nav-link" data-tab="gallery">Gallery</a>
+        <a href="#tab-about" class="nav-link" data-tab="about">About</a>
+        <a href="#tab-newsletter" class="nav-link" data-tab="newsletter">Newsletter</a>
+        <a href="#tab-contact" class="nav-link nav-cta" data-tab="contact">Join a Workshop</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="nav-mobile" id="navMobile">
-      <a href="#story">Our Story</a>
-      <a href="#about">What is Vibe Coding</a>
-      <a href="#workshops">Workshops</a>
-      <a href="#games">Games</a>
-      <a href="#newsletter">Newsletter</a>
-      <a href="#voices">Voices</a>
-      <a href="#contact">Join a Workshop</a>
+      <a href="#tab-home" class="nav-link" data-tab="home">Home</a>
+      <a href="#tab-services" class="nav-link" data-tab="services">Services</a>
+      <a href="#tab-workshops" class="nav-link" data-tab="workshops">Workshops</a>
+      <a href="#tab-gallery" class="nav-link" data-tab="gallery">Gallery</a>
+      <a href="#tab-about" class="nav-link" data-tab="about">About</a>
+      <a href="#tab-newsletter" class="nav-link" data-tab="newsletter">Newsletter</a>
+      <a href="#tab-contact" class="nav-link" data-tab="contact">Join a Workshop</a>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="ember ember-1"></div>
-      <div class="ember ember-2"></div>
-      <div class="ember ember-3"></div>
-      <div class="ember ember-4"></div>
-      <div class="ember ember-5"></div>
-      <div class="noise-overlay"></div>
-    </div>
+  <!-- Tab Container -->
+  <div class="tabs-wrapper" id="tabsWrapper">
 
-    <div class="hero-content">
-      <img class="hero-logo" src="assets/logo.jpg" alt="Promethean Flow logo — a circuit-vein sprout growing from soil" />
-      <div class="hero-label">
-        <span class="mono">Vibe Coding Studio</span>
-        <span class="label-line"></span>
-        <span class="mono">Hangzhou, China</span>
-      </div>
-
-      <h1 class="hero-title">
-        <span class="title-line">Code by</span>
-        <span class="title-line accent-word">instinct.</span>
-        <span class="title-line">Build in</span>
-        <span class="title-line accent-word">flow.</span>
-      </h1>
-
-      <div class="hero-body">
-        <p>We are here to solve problems. Promethean Flow teaches a new way of making software — one that begins with feeling, not frameworks. You don't need to be an engineer to build solutions to your problems, and our workshops are here to prove it.</p>
-        <div class="hero-actions">
-          <a href="#workshops" class="btn-primary">Explore Workshops</a>
-          <a href="#about" class="btn-ghost">What is Vibe Coding?</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-stat-strip">
-      <div class="stat">
-        <span class="stat-num">847</span>
-        <span class="stat-label">Builders through workshops</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">34</span>
-        <span class="stat-label">Cities worldwide</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">91<small>%</small></span>
-        <span class="stat-label">Ship something on day one</span>
-      </div>
-    </div>
-
-    <div class="hero-scroll-hint">
-      <span class="mono">scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- Our Story / Who We Are -->
-  <section class="story" id="story">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="ember ember-3"></div>
-      <div class="noise-overlay"></div>
-    </div>
-    <div class="container">
-      <div class="section-tag mono">/ 00 — Who We Are</div>
-
-      <div class="story-grid">
-        <div class="story-text">
-          <p class="story-lead">Last December, we came across a video about vibe coding — and we were hooked. We loved being able to <em>create</em>.</p>
-
-          <div class="story-body">
-            <p>We immediately spent our lunch breaks at work building solutions to the problems around us, and games to entertain ourselves and our students. The more we built, the more we realised how much was suddenly within reach.</p>
-
-            <p class="story-pull">"We are here to solve problems. Vibe coding helped us do that — and it can help you too."</p>
-
-            <p>You don't need to be an engineer to build solutions to your problems. We're here to show you that the AI tools you already know, plus a few you don't, can help you create and generate apps and websites for any sort of problem, solution, or just exploration and creation that you desire.</p>
-
-            <p><strong>So how can vibe coding help us solve problems when we're not about to build the next Facebook?</strong> That's exactly the question our workshops are built to answer.</p>
-          </div>
+    <!-- HOME Tab -->
+    <div class="tab-pane active" id="tab-home" role="tabpanel" aria-labelledby="tab-home-btn">
+      <!-- Hero -->
+      <section class="hero" id="hero">
+        <div class="hero-bg">
+          <div class="ember ember-1"></div>
+          <div class="ember ember-2"></div>
+          <div class="ember ember-3"></div>
+          <div class="ember ember-4"></div>
+          <div class="ember ember-5"></div>
+          <div class="noise-overlay"></div>
         </div>
 
-        <div class="story-media">
-          <img class="story-photo" src="assets/founders.jpg" alt="Ashton Lee Naidoo and Paul Friendshuh during a Promethean Flow session in Hangzhou" />
-          <span class="story-photo-tag mono">Building, Hangzhou</span>
-        </div>
-      </div>
-
-      <div class="founders">
-        <div class="founders-head">
-          <h3>The people behind it</h3>
-          <span class="mono" style="color: var(--text-dim)">Founders — Hangzhou, China</span>
-        </div>
-        <div class="founders-grid">
-          <div class="founder">
-            <div class="founder-name">Ashton Lee Naidoo</div>
-            <span class="founder-role mono">Co-Founder</span>
-            <p>Turned a lunchtime curiosity into a habit of shipping. Ashton believes the fastest way to learn what's possible is to build the thing in front of you, today.</p>
+        <div class="hero-content">
+          <img class="hero-logo" src="assets/logo.jpg" alt="Promethean Flow logo — a circuit-vein sprout growing from soil" />
+          <div class="hero-label">
+            <span class="mono">Vibe Coding Studio</span>
+            <span class="label-line"></span>
+            <span class="mono">Hangzhou, China</span>
           </div>
-          <div class="founder">
-            <div class="founder-name">Paul Friendshuh</div>
-            <span class="founder-role mono">Co-Founder</span>
-            <p>Drawn to vibe coding for the joy of creation, Paul helps people move from "I wish this existed" to a working prototype — no engineering background required.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- About / What is Vibe Coding -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="section-tag mono">/ 01 — The Method</div>
+          <h1 class="hero-title">
+            <span class="title-line">Code by</span>
+            <span class="title-line accent-word">instinct.</span>
+            <span class="title-line">Build in</span>
+            <span class="title-line accent-word">flow.</span>
+          </h1>
 
-      <div class="about-grid">
-        <div class="about-left">
-          <h2 class="section-title">What is<br /><em>vibe coding?</em></h2>
-          <div class="flame-divider">
-            <div class="flame-line"></div>
-          </div>
-        </div>
-
-        <div class="about-right">
-          <p class="about-lead">Vibe coding is the practice of building software through feel, momentum, and intuition — rather than rigid specification, endless planning, or fear of getting it wrong.</p>
-
-          <p>It's not careless. It's <em>courageous</em>. Vibe coding means trusting yourself to start before you're ready, iterate freely, and let the shape of the thing emerge through the act of making it.</p>
-
-          <p>We combine rapid-build sessions with guided reflection, helping you develop the internal compass that separates builders who ship from builders who plan forever.</p>
-        </div>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path d="M16 2L4 12v18h24V12L16 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M12 30V20h8v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3>Start before ready</h3>
-          <p>The biggest blocker to building is the illusion that you need more time to plan. We teach you to ship a prototype before lunch on day one.</p>
-        </div>
-
-        <div class="pillar">
-          <div class="pillar-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M16 8v8l6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Flow over friction</h3>
-          <p>Friction is the enemy of creative output. Our facilitation style systematically identifies and removes the blocks between you and deep work.</p>
-        </div>
-
-        <div class="pillar">
-          <div class="pillar-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path d="M8 24L4 28M24 8l4-4M4 4l24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M12 12l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Intuition is learnable</h3>
-          <p>Experienced developers make fast, intuitive decisions — not by guessing, but by pattern-matching thousands of hours of iteration. We accelerate that process.</p>
-        </div>
-
-        <div class="pillar">
-          <div class="pillar-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path d="M16 4C9.37 4 4 9.37 4 16s5.37 12 12 12 12-5.37 12-12S22.63 4 16 4z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M12 16l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3>Ship and reflect</h3>
-          <p>Every Promethean Flow session ends with something deployed. Then we look back together — at what worked, what didn't, and what to carry forward.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Workshops -->
-  <section class="workshops" id="workshops">
-    <div class="workshops-header">
-      <div class="container">
-        <div class="section-tag mono">/ 02 — Workshops</div>
-        <h2 class="section-title">What we<br />run.</h2>
-
-        <!-- Next workshop banner (populated from Supabase; hidden until a future session exists) -->
-        <div class="next-workshop" id="nextWorkshop" hidden>
-          <span class="next-workshop-label mono">Next session</span>
-          <span class="next-workshop-main">
-            <span class="next-workshop-title" id="nwTitle"></span>
-            <span class="next-workshop-date mono" id="nwDate"></span>
-          </span>
-          <span class="next-workshop-meta mono" id="nwMeta"></span>
-          <a class="next-workshop-cta" id="nwCta" href="#contact">Join <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="workshops-scroll">
-      <div class="workshop-cards">
-
-        <article class="workshop-card card-featured">
-          <div class="card-tag mono">Signature</div>
-          <h3>The Vibe Intensive</h3>
-          <p class="card-duration mono">2 days — in-person</p>
-          <p class="card-desc">Our flagship experience. 16 hours of facilitated building across two immersive days. You arrive with an idea — or borrow one — and leave with something live in the world.</p>
-          <ul class="card-features">
-            <li>Solo and paired building sessions</li>
-            <li>AI-assisted rapid prototyping</li>
-            <li>Three live shipping ceremonies</li>
-            <li>Post-workshop 30-day support access</li>
-          </ul>
-          <div class="card-meta">
-            <span class="card-spots mono">12 seats per cohort</span>
-            <a href="#contact" class="btn-card">Apply</a>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <div class="card-tag mono">Half-Day</div>
-          <h3>Flow State Lab</h3>
-          <p class="card-duration mono">4 hours — in-person or remote</p>
-          <p class="card-desc">A focused sprint. We teach the fundamentals of flow-state building: minimizing setup, maximizing momentum, and making real decisions fast. Great for teams who want to prototype.</p>
-          <ul class="card-features">
-            <li>Build-along format</li>
-            <li>Prompt-to-product workflow</li>
-            <li>Group debrief and retrospective</li>
-          </ul>
-          <div class="card-meta">
-            <span class="card-spots mono">Up to 24 participants</span>
-            <a href="#contact" class="btn-card">Book</a>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <div class="card-tag mono">Corporate</div>
-          <h3>Team Velocity</h3>
-          <p class="card-duration mono">Custom — onsite</p>
-          <p class="card-desc">Designed for product teams who want to ship faster without burning out. We run Vibe Coding sessions embedded in your existing sprint cycle to build a culture of momentum.</p>
-          <ul class="card-features">
-            <li>Bespoke curriculum for your stack</li>
-            <li>Cross-functional team facilitation</li>
-            <li>Ongoing coaching retainer available</li>
-          </ul>
-          <div class="card-meta">
-            <span class="card-spots mono">Teams of 6–30</span>
-            <a href="#contact" class="btn-card">Inquire</a>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <div class="card-tag mono">Online</div>
-          <h3>The Drop-In</h3>
-          <p class="card-duration mono">90 min — weekly, remote</p>
-          <p class="card-desc">Live build sessions, open to anyone. Each week a different theme. No homework, no prerequisites — just show up and make something. Community-run with Promethean facilitators.</p>
-          <ul class="card-features">
-            <li>New theme every session</li>
-            <li>Open to all experience levels</li>
-            <li>Recorded and shared with community</li>
-          </ul>
-          <div class="card-meta">
-            <span class="card-spots mono">Free to join</span>
-            <a href="#contact" class="btn-card">Join Next</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="process" id="process">
-    <div class="container">
-      <div class="section-tag mono">/ 03 — How It Works</div>
-
-      <div class="process-header">
-        <h2 class="section-title">A day with<br /><em>Promethean Flow.</em></h2>
-        <p class="process-intro">Every workshop follows a deliberate arc — from stillness to speed to reflection. Here's what it actually looks like.</p>
-      </div>
-
-      <div class="process-steps">
-        <div class="process-step">
-          <div class="step-marker">
-            <span class="step-num mono">00</span>
-            <div class="step-connector"></div>
-          </div>
-          <div class="step-content">
-            <h3>Ground &amp; Orient</h3>
-            <p>We open with a 20-minute session designed to quiet external noise and clarify intention. You articulate what you want to build — not a spec, just a direction.</p>
-            <span class="step-time mono">~20 min</span>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-marker">
-            <span class="step-num mono">01</span>
-            <div class="step-connector"></div>
-          </div>
-          <div class="step-content">
-            <h3>First Fire</h3>
-            <p>You build for 90 minutes without stopping. No reviews, no slack messages, no second-guessing. Facilitators circulate to remove blockers — not to direct your decisions.</p>
-            <span class="step-time mono">~90 min</span>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-marker">
-            <span class="step-num mono">02</span>
-            <div class="step-connector"></div>
-          </div>
-          <div class="step-content">
-            <h3>The Loop</h3>
-            <p>A rapid-fire round of paired critique. You show what you have; your pair asks exactly one question. You build again. This repeats 3 times over the course of the day.</p>
-            <span class="step-time mono">Repeated ×3</span>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-marker">
-            <span class="step-num mono">03</span>
-            <div class="step-connector"></div>
-          </div>
-          <div class="step-content">
-            <h3>Ship Ceremony</h3>
-            <p>Before 4pm, you deploy. Something. Anything. The rule is: it must be live and accessible by a URL. Then you send it to one real person outside the room.</p>
-            <span class="step-time mono">Before 4pm</span>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-marker">
-            <span class="step-num mono">04</span>
-            <div class="step-connector"></div>
-          </div>
-          <div class="step-content">
-            <h3>Reflect &amp; Return</h3>
-            <p>We close with structured retrospectives that convert the day's visceral experience into language you can carry forward. Your instincts become articulable principles.</p>
-            <span class="step-time mono">~40 min</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Voices -->
-  <section class="voices" id="voices">
-    <div class="container">
-      <div class="section-tag mono">/ 04 — Voices</div>
-      <h2 class="section-title">From the<br />builders.</h2>
-      <figure class="voices-photo">
-        <img src="assets/cohort.jpg" alt="A Promethean Flow workshop cohort gathered in Hangzhou" />
-        <figcaption class="mono">A recent cohort — Hangzhou, China</figcaption>
-      </figure>
-    </div>
-
-    <div class="voices-grid">
-      <blockquote class="voice voice-large">
-        <p>"I'd been 'working on' the same side project for three years. After the Vibe Intensive, I had a live product by 2pm on day one. It wasn't perfect — but it was <em>real</em>."</p>
-        <cite>
-          <strong>Mara Oduya</strong>
-          <span class="mono">Product Designer, Lagos → London</span>
-        </cite>
-      </blockquote>
-
-      <blockquote class="voice">
-        <p>"The facilitators don't teach you syntax. They teach you how to make decisions when you don't have all the information. That's the actual skill."</p>
-        <cite>
-          <strong>Tobias Renn</strong>
-          <span class="mono">Backend Engineer, Berlin</span>
-        </cite>
-      </blockquote>
-
-      <blockquote class="voice">
-        <p>"Our team does four times the prototyping we used to in the same time. The Team Velocity workshop changed how we think about what 'ready to build' even means."</p>
-        <cite>
-          <strong>Priya Shankar</strong>
-          <span class="mono">VP Engineering, Series B startup</span>
-        </cite>
-      </blockquote>
-
-      <blockquote class="voice voice-alt">
-        <p>"I was scared I was too junior for the workshop. I shipped more than the people next to me who'd been coding for years. The method works regardless."</p>
-        <cite>
-          <strong>Sol Kim</strong>
-          <span class="mono">CS Student, Toronto</span>
-        </cite>
-      </blockquote>
-
-      <blockquote class="voice">
-        <p>"It genuinely changed my relationship with uncertainty. I used to need a perfect plan. Now I need a working prototype. These are very different things."</p>
-        <cite>
-          <strong>Augusto Ferrão</strong>
-          <span class="mono">Freelance Developer, São Paulo</span>
-        </cite>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- Community Games -->
-  <section class="games" id="games">
-    <div class="container">
-      <div class="section-tag mono">/ 05 — Community</div>
-
-      <div class="games-header">
-        <div>
-          <h2 class="section-title">Built by<br /><em>the community.</em></h2>
-        </div>
-        <div class="games-header-right">
-          <p class="games-intro">Games and experiments made by vibe coders like you — GitHub repos and live builds. Made something? Put it here.</p>
-          <button type="button" class="btn-primary" id="openSubmit">
-            Submit a game <span class="btn-arrow">→</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
-      <p class="games-state mono" id="gamesState">Loading games…</p>
-    </div>
-
-    <!-- Submit modal -->
-    <div class="modal" id="submitModal" hidden>
-      <div class="modal-backdrop" data-close-submit></div>
-      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
-        <button class="modal-close" data-close-submit aria-label="Close">&times;</button>
-        <div class="section-tag mono">/ Submit</div>
-        <h3 id="submitTitle">Add your game</h3>
-        <p class="modal-sub">Share a GitHub repo or a live URL. Every submission is reviewed by us before it goes live.</p>
-
-        <form class="submit-form" id="submitForm" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="g-title" class="mono">Game title</label>
-              <input type="text" id="g-title" name="title" maxlength="120" required placeholder="Ember Runner" />
-              <span class="field-error" id="g-title-error"></span>
+          <div class="hero-body">
+            <p>We are here to solve problems. Promethean Flow teaches a new way of making software — one that begins with feeling, not frameworks. You don't need to be an engineer to build solutions to your problems, and our workshops are here to prove it.</p>
+            <div class="hero-actions">
+              <a href="#tab-workshops" class="btn-primary" data-tab="workshops">Explore Workshops</a>
+              <a href="#tab-about" class="btn-ghost" data-tab="about">What is Vibe Coding?</a>
             </div>
-            <div class="form-group">
-              <label for="g-author" class="mono">Your name</label>
-              <input type="text" id="g-author" name="author_name" maxlength="80" required placeholder="Mara Oduya" />
-              <span class="field-error" id="g-author-error"></span>
+          </div>
+        </div>
+
+        <div class="hero-stat-strip">
+          <div class="stat">
+            <span class="stat-num">847</span>
+            <span class="stat-label">Builders through workshops</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">34</span>
+            <span class="stat-label">Cities worldwide</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">91<small>%</small></span>
+            <span class="stat-label">Ship something on day one</span>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+          <span class="mono">explore tabs</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SERVICES Tab -->
+    <div class="tab-pane" id="tab-services" role="tabpanel" aria-labelledby="tab-services-btn">
+      <section class="services">
+        <div class="container">
+          <div class="section-tag mono">/ Services</div>
+          <h2 class="section-title">What we<br /><em>offer.</em></h2>
+          <p class="services-intro">Custom vibe coding facilitation for teams and organizations of all sizes.</p>
+
+          <!-- Services Sub-tabs -->
+          <div class="subtabs-nav">
+            <button class="subtab-btn active" data-subtab="web-dev">Web Development</button>
+            <button class="subtab-btn" data-subtab="landing-pages">Landing Pages for Companies</button>
+          </div>
+
+          <div class="subtab-panes">
+            <div class="subtab-pane active" id="subtab-web-dev">
+              <div class="service-card">
+                <h3>Web Development</h3>
+                <p>Build custom web applications using vibe coding principles. Whether you need a MVP, a full-stack application, or need to accelerate your development cycle, our team can help you ship fast.</p>
+                <ul>
+                  <li>Full-stack development with AI acceleration</li>
+                  <li>Rapid prototyping to production</li>
+                  <li>Integration with your existing stack</li>
+                  <li>Post-launch support and iteration</li>
+                </ul>
+                <a href="#tab-contact" class="btn-primary" data-tab="contact">Get Started</a>
+              </div>
+            </div>
+
+            <div class="subtab-pane" id="subtab-landing-pages">
+              <div class="service-card">
+                <h3>Landing Pages for Companies</h3>
+                <p>High-converting landing pages built in days, not weeks. We design and ship beautiful, performant pages that turn visitors into customers.</p>
+                <ul>
+                  <li>Custom design aligned with your brand</li>
+                  <li>Fast turnaround (3-5 days)</li>
+                  <li>SEO and performance optimized</li>
+                  <li>A/B testing ready</li>
+                </ul>
+                <a href="#tab-contact" class="btn-primary" data-tab="contact">Request a Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- WORKSHOPS Tab -->
+    <div class="tab-pane" id="tab-workshops" role="tabpanel" aria-labelledby="tab-workshops-btn">
+      <!-- Our Story / Who We Are -->
+      <section class="story" id="story">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="ember ember-3"></div>
+          <div class="noise-overlay"></div>
+        </div>
+        <div class="container">
+          <div class="section-tag mono">/ 00 — Who We Are</div>
+
+          <div class="story-grid">
+            <div class="story-text">
+              <p class="story-lead">Last December, we came across a video about vibe coding — and we were hooked. We loved being able to <em>create</em>.</p>
+
+              <div class="story-body">
+                <p>We immediately spent our lunch breaks at work building solutions to the problems around us, and games to entertain ourselves and our students. The more we built, the more we realised how much was suddenly within reach.</p>
+
+                <p class="story-pull">"We are here to solve problems. Vibe coding helped us do that — and it can help you too."</p>
+
+                <p>You don't need to be an engineer to build solutions to your problems. We're here to show you that the AI tools you already know, plus a few you don't, can help you create and generate apps and websites for any sort of problem, solution, or just exploration and creation that you desire.</p>
+
+                <p><strong>So how can vibe coding help us solve problems when we're not about to build the next Facebook?</strong> That's exactly the question our workshops are built to answer.</p>
+              </div>
+            </div>
+
+            <div class="story-media">
+              <img class="story-photo" src="assets/founders.jpg" alt="Ashton Lee Naidoo and Paul Friendshuh during a Promethean Flow session in Hangzhou" />
+              <span class="story-photo-tag mono">Building, Hangzhou</span>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="g-email" class="mono">Your email</label>
-            <input type="email" id="g-email" name="author_email" maxlength="200" required placeholder="mara@studio.io" />
-            <span class="field-error" id="g-email-error"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="g-type" class="mono">How is it shared?</label>
-            <select id="g-type" name="share_type" required>
-              <option value="" disabled selected>Choose one</option>
-              <option value="github">GitHub repository</option>
-              <option value="url">Live URL (deployed anywhere)</option>
-            </select>
-            <span class="field-error" id="g-type-error"></span>
-          </div>
-
-          <div class="form-group" id="linkGroup" hidden>
-            <label for="g-link" class="mono">Link to your game</label>
-            <input type="url" id="g-link" name="link" placeholder="https://github.com/you/your-game" />
-            <span class="field-error" id="g-link-error"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="g-thumb" class="mono">Thumbnail URL <span class="label-optional">(optional — link to an image)</span></label>
-            <input type="url" id="g-thumb" name="thumbnail_url" placeholder="https://…/screenshot.png" />
-            <span class="field-error" id="g-thumb-error"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="g-desc" class="mono">Description</label>
-            <textarea id="g-desc" name="description" rows="3" maxlength="600" required placeholder="What is it, and why is it fun?"></textarea>
-            <span class="field-error" id="g-desc-error"></span>
-          </div>
-
-          <button type="submit" class="btn-submit">
-            <span class="btn-text">Submit for review</span>
-            <span class="btn-arrow">→</span>
-          </button>
-
-          <div class="form-success" id="submitSuccess" aria-live="polite">
-            <div class="success-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <div class="founders">
+            <div class="founders-head">
+              <h3>The people behind it</h3>
+              <span class="mono" style="color: var(--text-dim)">Founders — Hangzhou, China</span>
             </div>
-            <p id="submitSuccessText">Thanks! Your game is in the queue.</p>
+            <div class="founders-grid">
+              <div class="founder">
+                <div class="founder-name">Ashton Lee Naidoo</div>
+                <span class="founder-role mono">Co-Founder</span>
+                <p>Turned a lunchtime curiosity into a habit of shipping. Ashton believes the fastest way to learn what's possible is to build the thing in front of you, today.</p>
+              </div>
+              <div class="founder">
+                <div class="founder-name">Paul Friendshuh</div>
+                <span class="founder-role mono">Co-Founder</span>
+                <p>Drawn to vibe coding for the joy of creation, Paul helps people move from "I wish this existed" to a working prototype — no engineering background required.</p>
+              </div>
+            </div>
           </div>
-        </form>
-      </div>
-    </div>
-  </section>
+        </div>
+      </section>
 
-  <!-- Newsletter -->
-  <section class="newsletter" id="newsletter">
-    <div class="newsletter-bg" aria-hidden="true">
-      <div class="ember ember-3"></div>
-      <div class="noise-overlay"></div>
-    </div>
-    <div class="container newsletter-inner">
-      <div class="section-tag mono">/ 06 — The Weekly</div>
-      <h2 class="section-title">The weekly<br /><em>signal.</em></h2>
-      <p class="newsletter-lead">One email a week: what we built, what we broke, and the best new community games. No noise, no spam — just signal. Unsubscribe anytime.</p>
+      <!-- Workshops Sub-tabs -->
+      <section class="workshops" id="workshops">
+        <div class="workshops-header">
+          <div class="container">
+            <div class="section-tag mono">/ 02 — Workshops</div>
+            <h2 class="section-title">What we<br />run.</h2>
 
-      <!-- Kit newsletter embed -->
-      <script async data-uid="d0a2fd67bd" src="https://paul-75.kit.com/d0a2fd67bd/index.js"></script>
-    </div>
-  </section>
+            <!-- Next workshop banner (populated from Supabase; hidden until a future session exists) -->
+            <div class="next-workshop" id="nextWorkshop" hidden>
+              <span class="next-workshop-label mono">Next session</span>
+              <span class="next-workshop-main">
+                <span class="next-workshop-title" id="nwTitle"></span>
+                <span class="next-workshop-date mono" id="nwDate"></span>
+              </span>
+              <span class="next-workshop-meta mono" id="nwMeta"></span>
+              <a class="next-workshop-cta" id="nwCta" href="#tab-contact" data-tab="contact">Join <span aria-hidden="true">→</span></a>
+            </div>
 
-  <!-- Contact / CTA -->
-  <section class="contact" id="contact">
-    <div class="contact-bg">
-      <div class="ember ember-c1"></div>
-      <div class="ember ember-c2"></div>
-      <div class="noise-overlay"></div>
-    </div>
-
-    <div class="container contact-inner">
-      <div class="section-tag mono" style="color: var(--amber-muted)">/ 07 — Get In</div>
-
-      <div class="contact-grid">
-        <div class="contact-left">
-          <h2 class="section-title contact-title">Ready to<br /><em>build something?</em></h2>
-          <p>Tell us what kind of workshop you're interested in, a bit about yourself or your team, and where you're based. We're in Hangzhou, China, and we'll be in touch within 2 business days.</p>
-
-          <div class="contact-links">
-            <a href="mailto:hello@prometheanflow.com" class="contact-link mono">hello@prometheanflow.com</a>
-            <a href="#" class="contact-link mono">@prometheanflow</a>
+            <!-- Workshops Sub-tabs -->
+            <div class="subtabs-nav">
+              <button class="subtab-btn active" data-subtab="workshop-intense">Vibe Intensive</button>
+              <button class="subtab-btn" data-subtab="workshop-creation">Vibe Creation</button>
+              <button class="subtab-btn" data-subtab="workshop-showcase">Show Us Your App</button>
+              <button class="subtab-btn" data-subtab="workshop-monetize">How to Monetize</button>
+              <button class="subtab-btn" data-subtab="workshop-games">Games Gallery</button>
+            </div>
           </div>
         </div>
 
-        <form class='contact-form' method='POST' name='workshop-inquiry' novalidate>
-          <input type="hidden" name="form-name" value="workshop-inquiry" />
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name" class="mono">Your name</label>
-              <input type="text" id="name" name="name" required placeholder="Mara Oduya" />
-              <span class="field-error" id="name-error"></span>
+        <div class="subtab-panes">
+          <!-- Vibe Intensive -->
+          <div class="subtab-pane active" id="subtab-workshop-intense">
+            <div class="workshops-scroll">
+              <div class="workshop-cards">
+                <article class="workshop-card card-featured">
+                  <div class="card-tag mono">Signature</div>
+                  <h3>The Vibe Intensive</h3>
+                  <p class="card-duration mono">2 days — in-person</p>
+                  <p class="card-desc">Our flagship experience. 16 hours of facilitated building across two immersive days. You arrive with an idea — or borrow one — and leave with something live in the world.</p>
+                  <ul class="card-features">
+                    <li>Solo and paired building sessions</li>
+                    <li>AI-assisted rapid prototyping</li>
+                    <li>Three live shipping ceremonies</li>
+                    <li>Post-workshop 30-day support access</li>
+                  </ul>
+                  <div class="card-meta">
+                    <span class="card-spots mono">12 seats per cohort</span>
+                    <a href="#tab-contact" class="btn-card" data-tab="contact">Apply</a>
+                  </div>
+                </article>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="email" class="mono">Email</label>
-              <input type="email" id="email" name="email" required placeholder="mara@studio.io" />
-              <span class="field-error" id="email-error"></span>
+          </div>
+
+          <!-- Vibe Creation -->
+          <div class="subtab-pane" id="subtab-workshop-creation">
+            <div class="workshops-scroll">
+              <div class="workshop-cards">
+                <article class="workshop-card card-featured">
+                  <div class="card-tag mono">Guided</div>
+                  <h3>Vibe Coding — Creation</h3>
+                  <p class="card-duration mono">Full week — in-person</p>
+                  <p class="card-desc">Deep dive into vibe coding fundamentals. Build multiple projects, learn the patterns, and develop your intuition for what's possible with AI-assisted development.</p>
+                  <ul class="card-features">
+                    <li>Monday to Friday intensive</li>
+                    <li>5 complete projects built from scratch</li>
+                    <li>Daily retrospectives and pattern building</li>
+                    <li>Lifetime community access</li>
+                  </ul>
+                  <div class="card-meta">
+                    <span class="card-spots mono">8 seats per cohort</span>
+                    <a href="#tab-contact" class="btn-card" data-tab="contact">Enroll</a>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="workshop" class="mono">Workshop interest</label>
-            <select id="workshop" name="workshop" required>
-              <option value="" disabled selected>Select a format</option>
-              <option value="vibe-intensive">The Vibe Intensive (2-day)</option>
-              <option value="flow-state-lab">Flow State Lab (half-day)</option>
-              <option value="team-velocity">Team Velocity (corporate)</option>
-              <option value="drop-in">The Drop-In (weekly, free)</option>
-              <option value="not-sure">Not sure yet — tell me more</option>
-            </select>
-            <span class="field-error" id="workshop-error"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="message" class="mono">What are you building? <span class="label-optional">(optional)</span></label>
-            <textarea id="message" name="message" rows="4" placeholder="A vague idea is fine. We're comfortable with vague."></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit">
-            <span class="btn-text">Send &amp; Start Building</span>
-            <span class="btn-arrow">→</span>
-          </button>
-
-          <div class="form-success" id="formSuccess" aria-live="polite">
-            <div class="success-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <!-- Show Us Your App -->
+          <div class="subtab-pane" id="subtab-workshop-showcase">
+            <div class="workshops-scroll">
+              <div class="workshop-cards">
+                <article class="workshop-card">
+                  <div class="card-tag mono">Feedback</div>
+                  <h3>Show Us Your App</h3>
+                  <p class="card-duration mono">4 hours — in-person or remote</p>
+                  <p class="card-desc">Built something? We'll help you take it to the next level. Get direct feedback from experienced builders and a roadmap for your next iterations.</p>
+                  <ul class="card-features">
+                    <li>Live demo and critique</li>
+                    <li>Technical feedback from experts</li>
+                    <li>Market positioning advice</li>
+                    <li>Launch strategy discussion</li>
+                  </ul>
+                  <div class="card-meta">
+                    <span class="card-spots mono">Groups of 4-6</span>
+                    <a href="#tab-contact" class="btn-card" data-tab="contact">Apply</a>
+                  </div>
+                </article>
+              </div>
             </div>
-            <p>Message sent. We'll be in touch shortly.</p>
           </div>
-        </form>
-      </div>
+
+          <!-- How to Monetize -->
+          <div class="subtab-pane" id="subtab-workshop-monetize">
+            <div class="workshops-scroll">
+              <div class="workshop-cards">
+                <article class="workshop-card">
+                  <div class="card-tag mono">Business</div>
+                  <h3>How to Monetize Your App</h3>
+                  <p class="card-duration mono">3 hours — online</p>
+                  <p class="card-desc">You built it. Now make money from it. We walk through pricing models, customer acquisition, and retention strategies for digital products.</p>
+                  <ul class="card-features">
+                    <li>Pricing strategy frameworks</li>
+                    <li>Customer discovery techniques</li>
+                    <li>Launch and growth playbook</li>
+                    <li>Real case studies from builders</li>
+                  </ul>
+                  <div class="card-meta">
+                    <span class="card-spots mono">Up to 30 participants</span>
+                    <a href="#tab-contact" class="btn-card" data-tab="contact">Register</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Games Gallery -->
+          <div class="subtab-pane" id="subtab-workshop-games">
+            <section class="games-in-workshops">
+              <div class="container">
+                <div class="games-header">
+                  <div>
+                    <h3>Community Builds</h3>
+                  </div>
+                  <div class="games-header-right">
+                    <p class="games-intro">Games and experiments made by vibe coders like you — GitHub repos and live builds. Made something? Put it here.</p>
+                    <button type="button" class="btn-primary" id="openSubmit">
+                      Submit a game <span class="btn-arrow">→</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
+                <p class="games-state mono" id="gamesState">Loading games…</p>
+              </div>
+
+              <!-- Submit modal -->
+              <div class="modal" id="submitModal" hidden>
+                <div class="modal-backdrop" data-close-submit></div>
+                <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+                  <button class="modal-close" data-close-submit aria-label="Close">&times;</button>
+                  <div class="section-tag mono">/ Submit</div>
+                  <h3 id="submitTitle">Add your game</h3>
+                  <p class="modal-sub">Share a GitHub repo or a live URL. Every submission is reviewed by us before it goes live.</p>
+
+                  <form class="submit-form" id="submitForm" novalidate>
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="g-title" class="mono">Game title</label>
+                        <input type="text" id="g-title" name="title" maxlength="120" required placeholder="Ember Runner" />
+                        <span class="field-error" id="g-title-error"></span>
+                      </div>
+                      <div class="form-group">
+                        <label for="g-author" class="mono">Your name</label>
+                        <input type="text" id="g-author" name="author_name" maxlength="80" required placeholder="Mara Oduya" />
+                        <span class="field-error" id="g-author-error"></span>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="g-email" class="mono">Your email</label>
+                      <input type="email" id="g-email" name="author_email" maxlength="200" required placeholder="mara@studio.io" />
+                      <span class="field-error" id="g-email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="g-type" class="mono">How is it shared?</label>
+                      <select id="g-type" name="share_type" required>
+                        <option value="" disabled selected>Choose one</option>
+                        <option value="github">GitHub repository</option>
+                        <option value="url">Live URL (deployed anywhere)</option>
+                      </select>
+                      <span class="field-error" id="g-type-error"></span>
+                    </div>
+
+                    <div class="form-group" id="linkGroup" hidden>
+                      <label for="g-link" class="mono">Link to your game</label>
+                      <input type="url" id="g-link" name="link" placeholder="https://github.com/you/your-game" />
+                      <span class="field-error" id="g-link-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="g-thumb" class="mono">Thumbnail URL <span class="label-optional">(optional — link to an image)</span></label>
+                      <input type="url" id="g-thumb" name="thumbnail_url" placeholder="https://…/screenshot.png" />
+                      <span class="field-error" id="g-thumb-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="g-desc" class="mono">Description</label>
+                      <textarea id="g-desc" name="description" rows="3" maxlength="600" required placeholder="What is it, and why is it fun?"></textarea>
+                      <span class="field-error" id="g-desc-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                      <span class="btn-text">Submit for review</span>
+                      <span class="btn-arrow">→</span>
+                    </button>
+
+                    <div class="form-success" id="submitSuccess" aria-live="polite">
+                      <div class="success-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                          <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <p id="submitSuccessText">Thanks! Your game is in the queue.</p>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="process" id="process">
+        <div class="container">
+          <div class="section-tag mono">/ 03 — How It Works</div>
+
+          <div class="process-header">
+            <h2 class="section-title">A day with<br /><em>Promethean Flow.</em></h2>
+            <p class="process-intro">Every workshop follows a deliberate arc — from stillness to speed to reflection. Here's what it actually looks like.</p>
+          </div>
+
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-marker">
+                <span class="step-num mono">00</span>
+                <div class="step-connector"></div>
+              </div>
+              <div class="step-content">
+                <h3>Ground &amp; Orient</h3>
+                <p>We open with a 20-minute session designed to quiet external noise and clarify intention. You articulate what you want to build — not a spec, just a direction.</p>
+                <span class="step-time mono">~20 min</span>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-marker">
+                <span class="step-num mono">01</span>
+                <div class="step-connector"></div>
+              </div>
+              <div class="step-content">
+                <h3>First Fire</h3>
+                <p>You build for 90 minutes without stopping. No reviews, no slack messages, no second-guessing. Facilitators circulate to remove blockers — not to direct your decisions.</p>
+                <span class="step-time mono">~90 min</span>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-marker">
+                <span class="step-num mono">02</span>
+                <div class="step-connector"></div>
+              </div>
+              <div class="step-content">
+                <h3>The Loop</h3>
+                <p>A rapid-fire round of paired critique. You show what you have; your pair asks exactly one question. You build again. This repeats 3 times over the course of the day.</p>
+                <span class="step-time mono">Repeated ×3</span>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-marker">
+                <span class="step-num mono">03</span>
+                <div class="step-connector"></div>
+              </div>
+              <div class="step-content">
+                <h3>Ship Ceremony</h3>
+                <p>Before 4pm, you deploy. Something. Anything. The rule is: it must be live and accessible by a URL. Then you send it to one real person outside the room.</p>
+                <span class="step-time mono">Before 4pm</span>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-marker">
+                <span class="step-num mono">04</span>
+                <div class="step-connector"></div>
+              </div>
+              <div class="step-content">
+                <h3>Reflect &amp; Return</h3>
+                <p>We close with structured retrospectives that convert the day's visceral experience into language you can carry forward. Your instincts become articulable principles.</p>
+                <span class="step-time mono">~40 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+
+    <!-- GALLERY Tab -->
+    <div class="tab-pane" id="tab-gallery" role="tabpanel" aria-labelledby="tab-gallery-btn">
+      <section class="games" id="games">
+        <div class="container">
+          <div class="section-tag mono">/ Gallery</div>
+
+          <div class="games-header">
+            <div>
+              <h2 class="section-title">Built by<br /><em>the community.</em></h2>
+            </div>
+            <div class="games-header-right">
+              <p class="games-intro">Games and experiments made by vibe coders like you — GitHub repos and live builds. Made something? Put it here.</p>
+              <button type="button" class="btn-primary" id="openSubmit2">
+                Submit a game <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="games-grid" id="gamesGrid2" aria-live="polite"></div>
+          <p class="games-state mono" id="gamesState2">Loading games…</p>
+        </div>
+
+        <!-- Submit modal (for gallery) -->
+        <div class="modal" id="submitModal2" hidden>
+          <div class="modal-backdrop" data-close-submit2></div>
+          <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="submitTitle2">
+            <button class="modal-close" data-close-submit2 aria-label="Close">&times;</button>
+            <div class="section-tag mono">/ Submit</div>
+            <h3 id="submitTitle2">Add your game</h3>
+            <p class="modal-sub">Share a GitHub repo or a live URL. Every submission is reviewed by us before it goes live.</p>
+
+            <form class="submit-form" id="submitForm2" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="g-title2" class="mono">Game title</label>
+                  <input type="text" id="g-title2" name="title" maxlength="120" required placeholder="Ember Runner" />
+                  <span class="field-error" id="g-title2-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="g-author2" class="mono">Your name</label>
+                  <input type="text" id="g-author2" name="author_name" maxlength="80" required placeholder="Mara Oduya" />
+                  <span class="field-error" id="g-author2-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="g-email2" class="mono">Your email</label>
+                <input type="email" id="g-email2" name="author_email" maxlength="200" required placeholder="mara@studio.io" />
+                <span class="field-error" id="g-email2-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="g-type2" class="mono">How is it shared?</label>
+                <select id="g-type2" name="share_type" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option value="github">GitHub repository</option>
+                  <option value="url">Live URL (deployed anywhere)</option>
+                </select>
+                <span class="field-error" id="g-type2-error"></span>
+              </div>
+
+              <div class="form-group" id="linkGroup2" hidden>
+                <label for="g-link2" class="mono">Link to your game</label>
+                <input type="url" id="g-link2" name="link" placeholder="https://github.com/you/your-game" />
+                <span class="field-error" id="g-link2-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="g-thumb2" class="mono">Thumbnail URL <span class="label-optional">(optional — link to an image)</span></label>
+                <input type="url" id="g-thumb2" name="thumbnail_url" placeholder="https://…/screenshot.png" />
+                <span class="field-error" id="g-thumb2-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="g-desc2" class="mono">Description</label>
+                <textarea id="g-desc2" name="description" rows="3" maxlength="600" required placeholder="What is it, and why is it fun?"></textarea>
+                <span class="field-error" id="g-desc2-error"></span>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                <span class="btn-text">Submit for review</span>
+                <span class="btn-arrow">→</span>
+              </button>
+
+              <div class="form-success" id="submitSuccess2" aria-live="polite">
+                <div class="success-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p id="submitSuccessText2">Thanks! Your game is in the queue.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT Tab -->
+    <div class="tab-pane" id="tab-about" role="tabpanel" aria-labelledby="tab-about-btn">
+      <!-- About / What is Vibe Coding -->
+      <section class="about" id="about">
+        <div class="container">
+          <div class="section-tag mono">/ 01 — The Method</div>
+
+          <div class="about-grid">
+            <div class="about-left">
+              <h2 class="section-title">What is<br /><em>vibe coding?</em></h2>
+              <div class="flame-divider">
+                <div class="flame-line"></div>
+              </div>
+            </div>
+
+            <div class="about-right">
+              <p class="about-lead">Vibe coding is the practice of building software through feel, momentum, and intuition — rather than rigid specification, endless planning, or fear of getting it wrong.</p>
+
+              <p>It's not careless. It's <em>courageous</em>. Vibe coding means trusting yourself to start before you're ready, iterate freely, and let the shape of the thing emerge through the act of making it.</p>
+
+              <p>We combine rapid-build sessions with guided reflection, helping you develop the internal compass that separates builders who ship from builders who plan forever.</p>
+            </div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M16 2L4 12v18h24V12L16 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M12 30V20h8v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Start before ready</h3>
+              <p>The biggest blocker to building is the illusion that you need more time to plan. We teach you to ship a prototype before lunch on day one.</p>
+            </div>
+
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M16 8v8l6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Flow over friction</h3>
+              <p>Friction is the enemy of creative output. Our facilitation style systematically identifies and removes the blocks between you and deep work.</p>
+            </div>
+
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M8 24L4 28M24 8l4-4M4 4l24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M12 12l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Intuition is learnable</h3>
+              <p>Experienced developers make fast, intuitive decisions — not by guessing, but by pattern-matching thousands of hours of iteration. We accelerate that process.</p>
+            </div>
+
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M16 4C9.37 4 4 9.37 4 16s5.37 12 12 12 12-5.37 12-12S22.63 4 16 4z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 16l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Ship and reflect</h3>
+              <p>Every Promethean Flow session ends with something deployed. Then we look back together — at what worked, what didn't, and what to carry forward.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Voices -->
+      <section class="voices" id="voices">
+        <div class="container">
+          <div class="section-tag mono">/ 04 — Voices</div>
+          <h2 class="section-title">From the<br />builders.</h2>
+          <figure class="voices-photo">
+            <img src="assets/cohort.jpg" alt="A Promethean Flow workshop cohort gathered in Hangzhou" />
+            <figcaption class="mono">A recent cohort — Hangzhou, China</figcaption>
+          </figure>
+        </div>
+
+        <div class="voices-grid">
+          <blockquote class="voice voice-large">
+            <p>"I'd been 'working on' the same side project for three years. After the Vibe Intensive, I had a live product by 2pm on day one. It wasn't perfect — but it was <em>real</em>."</p>
+            <cite>
+              <strong>Mara Oduya</strong>
+              <span class="mono">Product Designer, Lagos → London</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="voice">
+            <p>"The facilitators don't teach you syntax. They teach you how to make decisions when you don't have all the information. That's the actual skill."</p>
+            <cite>
+              <strong>Tobias Renn</strong>
+              <span class="mono">Backend Engineer, Berlin</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="voice">
+            <p>"Our team does four times the prototyping we used to in the same time. The Team Velocity workshop changed how we think about what 'ready to build' even means."</p>
+            <cite>
+              <strong>Priya Shankar</strong>
+              <span class="mono">VP Engineering, Series B startup</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="voice voice-alt">
+            <p>"I was scared I was too junior for the workshop. I shipped more than the people next to me who'd been coding for years. The method works regardless."</p>
+            <cite>
+              <strong>Sol Kim</strong>
+              <span class="mono">CS Student, Toronto</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="voice">
+            <p>"It genuinely changed my relationship with uncertainty. I used to need a perfect plan. Now I need a working prototype. These are very different things."</p>
+            <cite>
+              <strong>Augusto Ferrão</strong>
+              <span class="mono">Freelance Developer, São Paulo</span>
+            </cite>
+          </blockquote>
+        </div>
+      </section>
+    </div>
+
+    <!-- NEWSLETTER Tab -->
+    <div class="tab-pane" id="tab-newsletter" role="tabpanel" aria-labelledby="tab-newsletter-btn">
+      <section class="newsletter" id="newsletter">
+        <div class="newsletter-bg" aria-hidden="true">
+          <div class="ember ember-3"></div>
+          <div class="noise-overlay"></div>
+        </div>
+        <div class="container newsletter-inner">
+          <div class="section-tag mono">/ 06 — The Weekly</div>
+          <h2 class="section-title">The weekly<br /><em>signal.</em></h2>
+          <p class="newsletter-lead">One email a week: what we built, what we broke, and the best new community games. No noise, no spam — just signal. Unsubscribe anytime.</p>
+
+          <!-- Kit newsletter embed -->
+          <script async data-uid="d0a2fd67bd" src="https://paul-75.kit.com/d0a2fd67bd/index.js"></script>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT Tab -->
+    <div class="tab-pane" id="tab-contact" role="tabpanel" aria-labelledby="tab-contact-btn">
+      <section class="contact" id="contact">
+        <div class="contact-bg">
+          <div class="ember ember-c1"></div>
+          <div class="ember ember-c2"></div>
+          <div class="noise-overlay"></div>
+        </div>
+
+        <div class="container contact-inner">
+          <div class="section-tag mono" style="color: var(--amber-muted)">/ 07 — Get In</div>
+
+          <div class="contact-grid">
+            <div class="contact-left">
+              <h2 class="section-title contact-title">Ready to<br /><em>build something?</em></h2>
+              <p>Tell us what kind of workshop you're interested in, a bit about yourself or your team, and where you're based. We're in Hangzhou, China, and we'll be in touch within 2 business days.</p>
+
+              <div class="contact-links">
+                <a href="mailto:hello@prometheanflow.com" class="contact-link mono">hello@prometheanflow.com</a>
+                <a href="#" class="contact-link mono">@prometheanflow</a>
+              </div>
+            </div>
+
+            <form class='contact-form' method='POST' name='workshop-inquiry' novalidate>
+              <input type="hidden" name="form-name" value="workshop-inquiry" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="mono">Your name</label>
+                  <input type="text" id="name" name="name" required placeholder="Mara Oduya" />
+                  <span class="field-error" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="mono">Email</label>
+                  <input type="email" id="email" name="email" required placeholder="mara@studio.io" />
+                  <span class="field-error" id="email-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="workshop" class="mono">Workshop interest</label>
+                <select id="workshop" name="workshop" required>
+                  <option value="" disabled selected>Select a format</option>
+                  <option value="vibe-intensive">The Vibe Intensive (2-day)</option>
+                  <option value="flow-state-lab">Flow State Lab (half-day)</option>
+                  <option value="team-velocity">Team Velocity (corporate)</option>
+                  <option value="drop-in">The Drop-In (weekly, free)</option>
+                  <option value="not-sure">Not sure yet — tell me more</option>
+                </select>
+                <span class="field-error" id="workshop-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="mono">What are you building? <span class="label-optional">(optional)</span></label>
+                <textarea id="message" name="message" rows="4" placeholder="A vague idea is fine. We're comfortable with vague."></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                <span class="btn-text">Send &amp; Start Building</span>
+                <span class="btn-arrow">→</span>
+              </button>
+
+              <div class="form-success" id="formSuccess" aria-live="polite">
+                <div class="success-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p>Message sent. We'll be in touch shortly.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <a href="#" class="nav-logo footer-logo">
+        <a href="#tab-home" class="nav-logo footer-logo" data-tab="home">
           <span class="logo-mark"></span>
           <span class="logo-text metal">Promethean Flow</span>
         </a>
@@ -681,24 +880,24 @@
       <div class="footer-links">
         <div class="footer-col">
           <span class="footer-col-label mono">Workshops</span>
-          <a href="#workshops">The Vibe Intensive</a>
-          <a href="#workshops">Flow State Lab</a>
-          <a href="#workshops">Team Velocity</a>
-          <a href="#workshops">The Drop-In</a>
+          <a href="#tab-workshops" data-tab="workshops">The Vibe Intensive</a>
+          <a href="#tab-workshops" data-tab="workshops">Flow State Lab</a>
+          <a href="#tab-workshops" data-tab="workshops">Team Velocity</a>
+          <a href="#tab-workshops" data-tab="workshops">The Drop-In</a>
         </div>
         <div class="footer-col">
           <span class="footer-col-label mono">Community</span>
-          <a href="#games">Games Gallery</a>
-          <a href="#games" id="footerSubmit">Submit a Game</a>
-          <a href="#newsletter">Newsletter</a>
-          <a href="#story">Our Story</a>
+          <a href="#tab-gallery" data-tab="gallery">Games Gallery</a>
+          <a href="#tab-gallery" data-tab="gallery" class="footerSubmit2">Submit a Game</a>
+          <a href="#tab-newsletter" data-tab="newsletter">Newsletter</a>
+          <a href="#tab-about" data-tab="about">Our Story</a>
         </div>
         <div class="footer-col">
           <span class="footer-col-label mono">Company</span>
-          <a href="#story">Our Story</a>
-          <a href="#about">About</a>
-          <a href="#process">Our Process</a>
-          <a href="#contact">Contact</a>
+          <a href="#tab-about" data-tab="about">Our Story</a>
+          <a href="#tab-about" data-tab="about">About</a>
+          <a href="#tab-workshops" data-tab="workshops">Our Process</a>
+          <a href="#tab-contact" data-tab="contact">Contact</a>
         </div>
       </div>
     </div>

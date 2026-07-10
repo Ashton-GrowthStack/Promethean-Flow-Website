@@ -1791,3 +1791,209 @@ em { font-style: italic; }
   .form-row { grid-template-columns: 1fr; }
   .newsletter-form .btn-primary { width: 100%; justify-content: center; }
 }
+
+/* =========================================
+   TABS SYSTEM
+   ========================================= */
+
+.tabs-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.tab-pane {
+  display: none;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+/* Subtabs */
+.subtabs-nav {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 24px var(--gutter);
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subtab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  padding: 8px 16px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.subtab-btn:hover {
+  color: var(--text);
+}
+
+.subtab-btn.active {
+  color: var(--ember);
+}
+
+.subtab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ember);
+}
+
+.subtab-panes {
+  width: 100%;
+}
+
+.subtab-pane {
+  display: none;
+  padding: 40px var(--gutter);
+}
+
+.subtab-pane.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Services Section */
+.services {
+  padding: clamp(80px, 12vw, 160px) 0;
+}
+
+.services-intro {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-top: 24px;
+  margin-bottom: 48px;
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  padding: 48px;
+  border-radius: 8px;
+  max-width: 600px;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.service-card p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.service-card ul {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-card li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding-left: 24px;
+  position: relative;
+}
+
+.service-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--ember);
+  border-radius: 50%;
+}
+
+.service-card .btn-primary {
+  display: inline-block;
+}
+
+/* Games in workshops */
+.games-in-workshops {
+  padding: 40px var(--gutter);
+}
+
+.games-in-workshops .container {
+  padding: 0;
+}
+
+.games-in-workshops .games-header {
+  margin-bottom: 48px;
+}
+
+.games-in-workshops .games-header h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+/* Responsive subtabs */
+@media (max-width: 768px) {
+  .subtabs-nav {
+    padding: 16px var(--gutter);
+    gap: 8px;
+  }
+
+  .subtab-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .service-card {
+    padding: 32px;
+  }
+
+  .service-card h3 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .subtabs-nav {
+    padding: 12px var(--gutter);
+  }
+
+  .subtab-pane {
+    padding: 24px var(--gutter);
+  }
+
+  .service-card {
+    padding: 24px;
+  }
+
+  .service-card h3 {
+    font-size: 1.2rem;
+  }
+}
